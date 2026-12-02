@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # tmuxプロジェクトランチャー
-# ~/Projectsフォルダのプロジェクトを選択してTmuxセッションを起動
+# プロジェクトのフォルダ($PROJECTS_DIR)のプロジェクトを選択してTmuxセッションを起動
 
 set -e
 
@@ -11,17 +11,17 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-# Projectsフォルダのパス
-PROJECTS_DIR="$HOME/Projects"
+# プロジェクトのフォルダのパス(環境変数 PROJECTS_DIR で変えられる)
+PROJECTS_DIR="${PROJECTS_DIR:-$HOME/Projects}"
 
 echo "================================================"
 echo "       tmuxプロジェクトランチャー"
 echo "================================================"
 echo ""
 
-# Projectsフォルダが存在するかチェック
+# プロジェクトのフォルダが存在するかチェック
 if [ ! -d "$PROJECTS_DIR" ]; then
-    echo -e "${RED}Error: Projects フォルダが見つかりません: $PROJECTS_DIR${NC}"
+    echo -e "${RED}Error: プロジェクトのフォルダが見つかりません: $PROJECTS_DIR${NC}"
     exit 1
 fi
 
@@ -87,7 +87,7 @@ fi
 # プロジェクト一覧を動的に取得
 echo -e "${GREEN}プロジェクト一覧を取得中...${NC}"
 
-# ~/Projects フォルダのディレクトリのみを取得（隠しディレクトリ除外）
+# プロジェクトのフォルダのディレクトリのみを取得（隠しディレクトリ除外）
 projects=()
 while IFS= read -r -d '' dir; do
     basename_dir=$(basename "$dir")
@@ -99,7 +99,7 @@ done < <(find "$PROJECTS_DIR" -maxdepth 1 -type d ! -path "$PROJECTS_DIR" -print
 
 # プロジェクトが見つからない場合
 if [ ${#projects[@]} -eq 0 ]; then
-    echo -e "${RED}Error: Projects フォルダにプロジェクトが見つかりません${NC}"
+    echo -e "${RED}Error: プロジェクトのフォルダにプロジェクトが見つかりません${NC}"
     exit 1
 fi
 

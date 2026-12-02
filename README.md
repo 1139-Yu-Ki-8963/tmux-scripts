@@ -82,7 +82,7 @@ set -s copy-command 'pbcopy'
 
 #### 2. プロジェクトコード格納場所
 ```
-~/Projects/                    # プロジェクトのコード（必須）
+$PROJECTS_DIR/                    # プロジェクトのコード（必須）
 ├── project-a/                 # プロジェクトAのコード
 ├── project-b/                 # プロジェクトBのコード
 └── ...
@@ -101,12 +101,12 @@ set -s copy-command 'pbcopy'
 ```
 
 **フォルダ構成の特徴:**
-- **コードと設定の分離**: 実際のコードは`~/Projects/`、設定ファイルは`~/AIDD-Knowledge/`に分離
+- **コードと設定の分離**: 実際のコードは`$PROJECTS_DIR/`、設定ファイルは`~/AIDD-Knowledge/`に分離
 - **プロジェクト独自設定**: 各プロジェクト専用のtmux設定を`tools/tmux/`に配置可能
 
 **重要**: 以下のフォルダがない場合は作成してください：
 ```bash
-mkdir -p ~/Projects
+mkdir -p $PROJECTS_DIR
 mkdir -p ~/AIDD-Knowledge/projects
 mkdir -p ~/script/tmux
 ```
@@ -178,8 +178,8 @@ which ccs  # 出力例: ccs: aliased to claude --dangerously-skip-permissions
 - プロジェクトごとに異なるペイン構成や起動コマンドを設定可能
 
 **機能3: 作業ディレクトリの自動切り替え**
-- tmuxセッションの作業ディレクトリは`~/Projects/[プロジェクト名]/`を使用
-- 設定は`~/AIDD-Knowledge/`から読み込むが、実際の作業は`~/Projects/`で実行
+- tmuxセッションの作業ディレクトリは`$PROJECTS_DIR/[プロジェクト名]/`を使用
+- 設定は`~/AIDD-Knowledge/`から読み込むが、実際の作業は`$PROJECTS_DIR/`で実行
 - **重要**: コードと設定を分離して管理できる仕組み
 
 #### 実行方法
@@ -194,7 +194,7 @@ which ccs  # 出力例: ccs: aliased to claude --dangerously-skip-permissions
 # 1. ~/AIDD-Knowledge/projects/内のプロジェクト一覧が表示される
 # 2. 番号を選択してEnter
 # 3. 選択したプロジェクトのtmux設定を読み込み
-# 4. 作業ディレクトリを~/Projects/[プロジェクト名]/に設定して2ウィンドウのTmuxセッションが起動
+# 4. 作業ディレクトリを$PROJECTS_DIR/[プロジェクト名]/に設定して2ウィンドウのTmuxセッションが起動
 # 5. 上位2ペインでClaude Code（ccs版）が自動起動
 ```
 
@@ -205,7 +205,7 @@ which ccs  # 出力例: ccs: aliased to claude --dangerously-skip-permissions
 ## 注意事項
 
 - スクリプトは`~/AIDD-Knowledge/projects/`内のプロジェクトを検索対象とします
-- 実際の作業ディレクトリは`~/Projects/[プロジェクト名]/`になります
+- 実際の作業ディレクトリは`$PROJECTS_DIR/[プロジェクト名]/`になります
 - プロジェクト設定は`~/AIDD-Knowledge/projects/[プロジェクト名]/tools/tmux/`から読み込まれます
 - Claude Code（ccs版）は各ウィンドウの上位2ペインで自動起動
 - 既存のTmuxセッションがある場合は自動的にアタッチされます
